@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monsieur Jeannot - Restaurant Cuisine Traditionnelle à Agen</title>
+    <meta name="description" content="Découvrez le restaurant Monsieur Jeannot à Agen. Cuisine traditionnelle, plats généreux faits maison, cassoulet, magret de canard et ambiance chaleureuse.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #8B261D; /* Terracotta / Vin traditionnel */
+            --primary-dark: #661811;
+            --primary-light: #A33A30;
+            --secondary: #D4A359; /* Ocre d'Agen / Ambre */
+            --secondary-light: #E8C88B;
+            --dark: #231F20;
+            --light: #FAF6F0;
+            --card-bg: #FFFFFF;
+            --gray-light: #F2ECE4;
+            --gray: #8C827A;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 15px 35px rgba(139, 38, 29, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typographie */
+        h1, h2, h3, h4, .font-serif {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        /* Header Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 1.25rem 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0));
+        }
+
+        .header.scrolled {
+            background-color: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #FFFFFF;
+            transition: var(--transition);
+        }
+
+        .header.scrolled .logo {
+            color: var(--dark);
+        }
+
+        .logo-title {
+            font-size: 1.6rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            color: var(--secondary);
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .header.scrolled .nav-link {
+            color: var(--dark);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(139, 38, 29, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 38, 29, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFFFFF;
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+        }
+
+        .header.scrolled .hamburger {
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 163, 89, 0.25);
+            border: 1px solid var(--secondary);
+            backdrop-filter: blur(5px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            color: var(--secondary-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .rating-badge-hero {
+            margin-top: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 0.9rem;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 0.8rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Quick Info Bar */
+        .quick-info {
+            background-color: var(--card-bg);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(139, 38, 29, 0.08);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+            font-family: var(--font-body);
+        }
+
+        .info-text p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-primary {
+            width: 85%;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+            height: 420px;
+            display: block;
+        }
+
+        .about-img-secondary {
+            position: absolute;
+            bottom: -30px;
+            right: 0;
+            width: 55%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 6px solid var(--light);
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge {
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge .number {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-badge .text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-content p {
+            margin-bottom: 1.2rem;
+            color: #4A4A4A;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .feature-item i {
+            color: var(--primary);
+        }
+
+        /* Popular Dishes */
+        .popular-section {
+            background-color: var(--gray-light);
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .popular-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .popular-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .popular-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .popular-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .popular-card:hover .popular-img {
+            transform: scale(1.05);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .popular-info {
+            padding: 1.5rem;
+        }
+
+        .popular-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .popular-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .popular-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 0.8rem;
+        }
+
+        .popular-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        /* Menu Section */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            background: transparent;
+            border: 2px solid var(--gray-light);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .menu-item:hover {
+            border-color: rgba(139, 38, 29, 0.2);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-item-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .menu-item-content {
+            flex-grow: 1;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+            border-bottom: 1px dashed #DDD;
+            padding-bottom: 0.4rem;
+        }
+
+        .menu-item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .menu-item-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 0.5rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        .menu-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            background-color: #EBF5ED;
+            color: #2E7D32;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: var(--gray-light);
+            position: relative;
+        }
+
+        .reviews-overview {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .rating-big {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .rating-score {
+            font-size: 3.5rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--dark);
+        }
+
+        .rating-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background-color: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 4rem;
+            font-family: var(--font-heading);
+            color: rgba(139, 38, 29, 0.08);
+            line-height: 1;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: #4A4A4A;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .author-info h5 {
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+        }
+
+        .author-info p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Contact Section */
+        .info-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-card, .hours-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--primary);
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-list-item i {
+            color: var(--primary);
+            margin-top: 0.3rem;
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .contact-list-item a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-list-item a:hover {
+            color: var(--primary);
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 0.75rem 0;
+            font-size: 0.95rem;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .status-closing {
+            background-color: #FFF8E1;
+            color: #F57F17;
+        }
+
+        /* Map Embed */
+        .map-container {
+            margin-top: 3rem;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 350px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Modal Reservation */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 38, 29, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+            color: #FFFFFF;
+            padding: 4rem 0 2rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col p {
+            color: #AAA;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.08);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-grid, .info-contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-images {
+                margin-bottom: 2rem;
+            }
+
+            .about-img-primary {
+                width: 100%;
+            }
+
+            .about-img-secondary {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: var(--card-bg);
+                flex-direction: column;
+                justify-content: center;
+                box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-link {
+                color: var(--dark);
+                font-size: 1.1rem;
+            }
+
+            .header.scrolled .nav-link {
+                color: var(--dark);
+            }
+
+            .quick-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .reviews-overview {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-utensils" style="color: var(--secondary); font-size: 1.4rem;"></i>
+                <div>
+                    <span class="logo-title">Monsieur Jeannot</span>
+                    <span class="logo-subtitle">Cuisine Traditionnelle</span>
+                </div>
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu Mobile">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" class="nav-link active">Accueil</a></li>
+                <li><a href="#a-propos" class="nav-link">À Propos</a></li>
+                <li><a href="#menu" class="nav-link">Notre Carte</a></li>
+                <li><a href="#avis" class="nav-link">Avis</a></li>
+                <li><a href="#contact" class="nav-link">Contact & Horaires</a></li>
+                <li><button class="btn btn-primary" onclick="openModal()">Réserver</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-heart"></i> Fait maison & Produits locaux
+            </div>
+            <h1 class="hero-title">Monsieur Jeannot</h1>
+            <p class="hero-subtitle">Restaurant de Cuisine Traditionnelle & Spécialités du Terroir au cœur du centre historique d'Agen.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openModal()">
+                    <i class="fa-solid fa-calendar-check"></i> Réserver une table
+                </button>
+                <a href="#menu" class="btn btn-secondary">
+                    <i class="fa-solid fa-book-open"></i> Découvrir le menu
+                </a>
+            </div>
+            
+            <div class="rating-badge-hero">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <span style="font-weight: 600; font-size: 0.95rem;">4.6 / 5</span>
+                <span style="opacity: 0.8; font-size: 0.85rem;">(652 avis Google)</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Quick Info Bar -->
+        <div class="quick-info">
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="info-text">
+                    <h4>18 Rue des Cornières</h4>
+                    <p>47000 Agen (Centre historique)</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div class="info-text">
+                    <h4>05 40 40 12 24</h4>
+                    <p>Réservations par téléphone</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                <div class="info-text">
+                    <h4>Service du Midi & Soir</h4>
+                    <p>12h-14h · 19h-22h (Fermé Dim/Lun)</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon"><i class="fa-solid fa-euro-sign"></i></div>
+                <div class="info-text">
+                    <h4>20 € – 40 €</h4>
+                    <p>Prix moyen par personne</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- À Propos Section -->
+    <section class="section" id="a-propos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Salle du restaurant Monsieur Jeannot" class="about-img-primary">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Plat traditionnel généreux" class="about-img-secondary">
+                    <div class="about-badge">
+                        <div class="number">100%</div>
+                        <div class="text">Fait Maison</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-subtitle">Authenticité & Convivialité</span>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">Une cuisine comme chez nos grands-parents</h2>
+                    <p>Niché sous les célèbres cornières d'Agen, le restaurant <strong>Monsieur Jeannot</strong> vous accueille dans une ambiance chaleureuse et épicurienne. Notre philosophie : célébrer la générosité de la cuisine traditionnelle française et le riche terroir du Sud-Ouest.</p>
+                    <p>Ici, la passion se retrouve dans chaque assiette. Nous sélectionnons nos produits de saison directement auprès des producteurs locaux pour vous offrir des plats mijotés avec soin, copieux et débordants de saveurs authentiques.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item"><i class="fa-solid fa-check-circle"></i> Repas sur place</div>
+                        <div class="feature-item"><i class="fa-solid fa-check-circle"></i> Terrasse sous les cornières</div>
+                        <div class="feature-item"><i class="fa-solid fa-check-circle"></i> Produits du terroir</div>
+                        <div class="feature-item"><i class="fa-solid fa-check-circle"></i> Ambiance familiale</div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <a href="#contact" class="btn btn-primary">Venir nous voir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plats Populaires -->
+    <section class="section popular-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Spécialités de la maison</span>
+                <h2 class="section-title">Les Incontournables de Monsieur Jeannot</h2>
+            </div>
+
+            <div class="popular-grid">
+                <!-- Card 1 -->
+                <div class="popular-card">
+                    <div class="popular-img-wrapper">
+                        <span class="popular-tag">Incontournable</span>
+                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=600&q=80" alt="Cassoulet Traditionnel" class="popular-img">
+                    </div>
+                    <div class="popular-info">
+                        <h3 class="popular-title">Cassoulet Maison</h3>
+                        <p class="popular-desc">Mijoté pendant de longues heures, confit de canard, saucisse de Toulouse et lingots fondants.</p>
+                        <div class="popular-footer">
+                            <span class="popular-price">22.00 €</span>
+                            <span style="font-size: 0.85rem; color: var(--gray);"><i class="fa-solid fa-fire-burner"></i> Recette Chef</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="popular-card">
+                    <div class="popular-img-wrapper">
+                        <span class="popular-tag">Populaire</span>
+                        <img src="https://images.unsplash.com/photo-1514944298356-8293d0c4391e?auto=format&fit=crop&w=600&q=80" alt="Magret de Canard" class="popular-img">
+                    </div>
+                    <div class="popular-info">
+                        <h3 class="popular-title">Magret de Canard du Sud-Ouest</h3>
+                        <p class="popular-desc">Magret entier poêlé à la perfection, sauce aux pruneaux d'Agen et frites maison à la graisse de canard.</p>
+                        <div class="popular-footer">
+                            <span class="popular-price">24.50 €</span>
+                            <span style="font-size: 0.85rem; color: var(--gray);"><i class="fa-solid fa-thumbs-up"></i> Favori</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="popular-card">
+                    <div class="popular-img-wrapper">
+                        <span class="popular-tag">Spécialité</span>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Jarret de Porc Au Miel" class="popular-img">
+                    </div>
+                    <div class="popular-info">
+                        <h3 class="popular-title">Jarret de Porc au Miel</h3>
+                        <p class="popular-desc">Braisé lentement, peau croustillante et caramélisée au miel local, écrasé de pommes de terre au beurre.</p>
+                        <div class="popular-footer">
+                            <span class="popular-price">19.50 €</span>
+                            <span style="font-size: 0.85rem; color: var(--gray);"><i class="fa-solid fa-clock"></i> Cuisson 8h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Gourmandise & Tradition</span>
+                <h2 class="section-title">Notre Carte</h2>
+            </div>
+
+            <!-- Menu Filter Tabs -->
+            <div class="menu-tabs">
+                <button class="menu-tab active" onclick="filterMenu('all')">Tout</button>
+                <button class="menu-tab" onclick="filterMenu('entrees')">Entrées</button>
+                <button class="menu-tab" onclick="filterMenu('plats')">Plats Principaux</button>
+                <button class="menu-tab" onclick="filterMenu('desserts')">Desserts & Cafés</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid">
+                <!-- Entrée 1 -->
+                <div class="menu-item" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=200&q=80" alt="Pâté du Chef" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Pâté du Chef Traditionnel <span class="menu-badge">Maison</span></span>
+                            <span class="menu-item-price">8.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Recette ancestrale aux herbes du jardin, servi avec ses cornichons crunchy et du pain de campagne grillé.</p>
+                    </div>
+                </div>
+
+                <!-- Entrée 2 -->
+                <div class="menu-item" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=200&q=80" alt="Moules au Chorizo" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Moules au Chorizo</span>
+                            <span class="menu-item-price">11.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Moules fraîches de côte, réduites dans un jus crèmeux relevé au chorizo piquant et ail doux.</p>
+                    </div>
+                </div>
+
+                <!-- Entrée 3 -->
+                <div class="menu-item" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=200&q=80" alt="Salade de Lentilles" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Lentilles Vinaigrette & Lardons</span>
+                            <span class="menu-item-price">9.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Lentilles vertes du Sud-Ouest tièdes, concassé de noix, lardons paysannes et vinaigrette à l'ancienne.</p>
+                    </div>
+                </div>
+
+                <!-- Plat 1 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=200&q=80" alt="Cassoulet" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Cassoulet de Monsieur Jeannot <span class="menu-badge">Spécialité</span></span>
+                            <span class="menu-item-price">22.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Confit de canard, saucisse artisanale, couenne et haricots lingots gratinés au four à bois.</p>
+                    </div>
+                </div>
+
+                <!-- Plat 2 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1514944298356-8293d0c4391e?auto=format&fit=crop&w=200&q=80" alt="Magret de Canard" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Magret de Canard Entier</span>
+                            <span class="menu-item-price">24.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Sauce réduite aux Pruneaux d'Agen IGP, frites dorées découpées main.</p>
+                    </div>
+                </div>
+
+                <!-- Plat 3 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=200&q=80" alt="Blanquette de Veau" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Blanquette de Veau à l'Ancienne</span>
+                            <span class="menu-item-price">18.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Veau fondant, petits oignons glacés, champignons de Paris et sauce crémeuse liée au jaune d'œuf.</p>
+                    </div>
+                </div>
+
+                <!-- Plat 4 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=200&q=80" alt="Jarret de Porc" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Jarret de Porc Caramélisé au Miel</span>
+                            <span class="menu-item-price">19.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Un classique tendre et fondant, jus corsé au thym et purée maison.</p>
+                    </div>
+                </div>
+
+                <!-- Plat 5 -->
+                <div class="menu-item" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=200&q=80" alt="Civet de Sanglier" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Civet de Sanglier du Terroir</span>
+                            <span class="menu-item-price">21.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Marinade au vin rouge corsé, baies de genièvre, servi avec tagliatelles fraîches au beurre.</p>
+                    </div>
+                </div>
+
+                <!-- Dessert 1 -->
+                <div class="menu-item" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=200&q=80" alt="Tarte Tatin" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Tarte Tatin aux Pommes <span class="menu-badge">Incontournable</span></span>
+                            <span class="menu-item-price">7.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Servie tiède, pommes caramélisées au beurre demi-sel, quenelle de crème fraîche d'Isigny.</p>
+                    </div>
+                </div>
+
+                <!-- Dessert 2 -->
+                <div class="menu-item" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=200&q=80" alt="Tartine Perdue" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Brioche Perdue façon Tartine</span>
+                            <span class="menu-item-price">8.00 €</span>
+                        </div>
+                        <p class="menu-item-desc">Brioche artisanale dorée à la poêle, caramel au beurre salé et glace vanille de Madagascar.</p>
+                    </div>
+                </div>
+
+                <!-- Dessert 3 -->
+                <div class="menu-item" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=200&q=80" alt="Café Gourmand" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-title">Café / Thé Gourmand du Jeannot</span>
+                            <span class="menu-item-price">8.50 €</span>
+                        </div>
+                        <p class="menu-item-desc">Un café espresso accompagné de 4 réductions sucrées du moment (mini tatin, mignardise pruneau, etc.).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis Section -->
+    <section class="section reviews-section" id="avis">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Retours de nos clients</span>
+                <h2 class="section-title">Ce que disent nos hôtes</h2>
+            </div>
+
+            <!-- Google Rating Summary Box -->
+            <div class="reviews-overview">
+                <div class="rating-big">
+                    <div class="rating-score">4.6</div>
+                    <div class="rating-details">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p>Basé sur <strong>652 avis Google vérifiés</strong></p>
+                    </div>
+                </div>
+                <div>
+                    <a href="https://facebook.com" target="_blank" class="btn btn-secondary" style="color: var(--dark); border-color: #CCC;">
+                        <i class="fa-brands fa-facebook"></i> Rejoignez-nous sur Facebook
+                    </a>
+                </div>
+            </div>
+
+            <!-- Review Cards Grid -->
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="stars" style="margin-bottom: 0.8rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"C'est très bon, copieux, la serveuse la meilleure de l'univers. Pour tous ceux qui aiment vraiment manger et surtout se faire plaisir, hédoniste c'est une adresse incontournable."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar">W</div>
+                        <div class="author-info">
+                            <h5>Will</h5>
+                            <p>Local Guide · Visité en juin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="stars" style="margin-bottom: 0.8rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Tout était parfait : les plats sont généreux, savoureux et préparés avec beaucoup de soin. On sent la qualité et la passion dans chaque assiette. Le service est particulièrement chaleureux !"</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar" style="background-color: var(--secondary);">E</div>
+                        <div class="author-info">
+                            <h5>Eylül Demirtas Bricard</h5>
+                            <p>Local Guide · Visité en mars</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="stars" style="margin-bottom: 0.8rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="review-text">"Un vrai coup de cœur ! On retrouve ici l’ambiance des repas de famille, avec une cuisine comme chez nos grands-parents. Tout est fait maison de A à Z avec des produits d'ici."</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="author-avatar" style="background-color: #4A6B5D;">L</div>
+                        <div class="author-info">
+                            <h5>Léa</h5>
+                            <p>Visité en juillet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info, Contact & Horaires -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Où nous trouver</span>
+                <h2 class="section-title">Informations & Horaires</h2>
+            </div>
+
+            <div class="info-contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-card">
+                    <h3 class="card-title"><i class="fa-solid fa-location-dot"></i> Contact & Accès</h3>
+                    <ul class="contact-list">
+                        <li class="contact-list-item">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <div>
+                                <strong>Adresse :</strong><br>
+                                18 Rue des Cornières<br>
+                                47000 Agen, France
+                            </div>
+                        </li>
+                        <li class="contact-list-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>Téléphone :</strong><br>
+                                <a href="tel:0540401224">05 40 40 12 24</a>
+                            </div>
+                        </li>
+                        <li class="contact-list-item">
+                            <i class="fa-solid fa-utensils"></i>
+                            <div>
+                                <strong>Services disponibles :</strong><br>
+                                <span style="color: #2E7D32;"><i class="fa-solid fa-check"></i> Repas sur place</span> · 
+                                <span style="color: #C62828;"><i class="fa-solid fa-xmark"></i> Vente à emporter</span> · 
+                                <span style="color: #C62828;"><i class="fa-solid fa-xmark"></i> Livraison</span>
+                            </div>
+                        </li>
+                        <li class="contact-list-item">
+                            <i class="fa-solid fa-euro-sign"></i>
+                            <div>
+                                <strong>Gamme de prix :</strong><br>
+                                20 € à 40 € par personne
+                            </div>
+                        </li>
+                    </ul>
+                    <div style="margin-top: 1.5rem;">
+                        <button class="btn btn-primary" onclick="openModal()">Réserver par formulaire</button>
+                    </div>
+                </div>
+
+                <!-- Hours -->
+                <div class="hours-card">
+                    <h3 class="card-title"><i class="fa-solid fa-clock"></i> Horaires d'Ouverture</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Lundi</td>
+                            <td>Fermé</td>
+                        </tr>
+                        <tr>
+                            <td>Mardi</td>
+                            <td>12:00–14:00 | 19:00–22:00</td>
+                        </tr>
+                        <tr>
+                            <td>Mercredi</td>
+                            <td>12:00–14:00 | 19:00–22:00</td>
+                        </tr>
+                        <tr>
+                            <td>Jeudi</td>
+                            <td>12:00–14:00 | 19:00–22:00</td>
+                        </tr>
+                        <tr>
+                            <td>Vendredi</td>
+                            <td>12:00–14:00 | 19:00–22:30</td>
+                        </tr>
+                        <tr>
+                            <td>Samedi</td>
+                            <td>12:00–14:30 | 19:00–22:30</td>
+                        </tr>
+                        <tr>
+                            <td>Dimanche</td>
+                            <td>Fermé</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="status-badge status-closing">
+                        <i class="fa-solid fa-circle-info"></i> Service du midi jusqu'à 14h00. Réouverture à 19h00.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2850.5526058888737!2d0.6158012!3d44.2023508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ab2183e8b15d2d%3A0x2863df7e04040a4!2s18%20Rue%20des%20Corni%C3%A8res%2C%2047000%20Agen!5e0!3m2!1sfr!2sfr!4v1680000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Reservation -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h3 class="font-serif" style="font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem;">Réserver une table</h3>
+            <p style="font-size: 0.9rem; color: var(--gray); margin-bottom: 1.5rem;">Monsieur Jeannot · 18 Rue des Cornières, Agen</p>
+
+            <form id="bookingForm" onsubmit="handleReservation(event)">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" class="form-control" placeholder="Jean Dupont" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Numéro de téléphone</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="06 12 34 56 78" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Heure</label>
+                        <select id="time" class="form-control" required>
+                            <option value="">Choisir...</option>
+                            <option value="12:00">12:00</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:00">13:00</option>
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="20:30">20:30</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Nombre de personnes</label>
+                    <select id="guests" class="form-control" required>
+                        <option value="1">1 personne</option>
+                        <option value="2" selected>2 personnes</option>
+                        <option value="3">3 personnes</option>
+                        <option value="4">4 personnes</option>
+                        <option value="5">5 personnes</option>
+                        <option value="6+">6 personnes et +</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Demande particulière (optionnel)</label>
+                    <textarea id="notes" class="form-control" rows="2" placeholder="Terrasse, chaise haute, allergie..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    Confirmer la demande de réservation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem;">Monsieur Jeannot</h3>
+                    <p>Restaurant de cuisine traditionnelle et locale au cœur d'Agen. Une adresse d'épicuriens où régal et convivialité se rencontrent.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Tripadvisor"><i class="fa-solid fa-utensils"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <p><a href="#accueil" style="color: #AAA; text-decoration: none;">Accueil</a></p>
+                    <p><a href="#a-propos" style="color: #AAA; text-decoration: none;">À Propos</a></p>
+                    <p><a href="#menu" style="color: #AAA; text-decoration: none;">Notre Carte</a></p>
+                    <p><a href="#avis" style="color: #AAA; text-decoration: none;">Avis Clients</a></p>
+                    <p><a href="#contact" style="color: #AAA; text-decoration: none;">Contact & Accès</a></p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Restaurant</h4>
+                    <p>18 Rue des Cornières<br>47000 Agen</p>
+                    <p style="margin-top: 0.5rem;"><i class="fa-solid fa-phone"></i> 05 40 40 12 24</p>
+                    <p><i class="fa-solid fa-envelope"></i> contact@monsieurjeannot-agen.fr</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Labels & Qualité</h4>
+                    <p> Plat du jour fait maison</p>
+                    <p> Specialités du Sud-Ouest</p>
+                    <p> Produits frais du marché</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Restaurant Monsieur Jeannot - Tous droits réservés. Design pour Cuisine Traditionnelle à Agen.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Script -->
+    <script>
+        // Header scroll behavior
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Filter Menu Categories
+        function filterMenu(category) {
+            const tabs = document.querySelectorAll('.menu-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Reservation Window
+        const modal = document.getElementById('reservationModal');
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Handle Reservation Submission
+        function handleReservation(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+
+            alert(`Merci ${name} ! Votre demande de réservation pour ${guests} personne(s) le ${date} à ${time} a bien été enregistrée. Nous vous contacterons par téléphone pour confirmer.`);
+            
+            closeModal();
+            document.getElementById('bookingForm').reset();
+        }
+    </script>
+</body>
+</html>
